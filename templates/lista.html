@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}
+Catálogo de Jogos
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>🎮 Catálogo de Jogos</h1>
+
+    <a href="/novo" class="botao">
+        ➕ Novo Jogo
+    </a>
+
+    {% if jogos %}
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Desenvolvedora</th>
+                <th>Ano</th>
+                <th>Gênero</th>
+                <th>Nota</th>
+                <th>Plataforma</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for jogo in jogos %}
+
+            <tr>
+
+                <td>{{ jogo.id }}</td>
+
+                <td>{{ jogo.titulo }}</td>
+
+                <td>{{ jogo.desenvolvedora }}</td>
+
+                <td>{{ jogo.ano }}</td>
+
+                <td>{{ jogo.genero }}</td>
+
+                <td>{{ jogo.nota }}</td>
+
+                <td><span class="badge-plataforma">{{ jogo.plataforma.nome }}</span></td>
+
+                <td>
+                    <a href="/editar/{{ jogo.id }}" class="btn-edit">
+                        ✏️ Editar
+                    </a>
+                    <a href="/excluir/{{ jogo.id }}" class="btn-del"
+                       onclick="return confirm('Deseja realmente excluir este jogo?')">
+                        🗑️ Excluir
+                    </a>
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+    <p>Nenhum jogo cadastrado.</p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
